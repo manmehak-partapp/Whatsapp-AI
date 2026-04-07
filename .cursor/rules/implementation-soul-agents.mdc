@@ -1,0 +1,33 @@
+---
+description: >-
+  Apply when writing or editing code, fixing bugs, refactoring, adding features, or reviewing
+  patches — surgical workflow, Superpowers delegation for test/debug/review/security, ExecPlan.
+alwaysApply: false
+---
+
+# Implementation — plan + repo standards + Superpowers
+
+Superpowers is **installed**. **Forward** test, debug, verify, and review (including **security**) workflows to the plugin; **keep** code aligned with the **original plan** and this repo’s surgical rules.
+
+## A. Anchor (non-negotiable)
+
+1. If `.cursor/AGENTS.md` is not in context, **Read** it — especially **“Code generation: Superpowers is installed”** and the skills table.
+2. If `.cursor/AGENTS.mdc` or `.cursor/SOUL.mdc` is not in context, **Read** them before editing.
+3. Obey: think before coding, simplicity first, surgical edits only, goal-driven execution, boundaries (no drive-by refactors, no unrequested deps, no silent ambiguity).
+4. **ExecPlan:** If there is an active ExecPlan or you are doing a significant feature/refactor, follow **`.cursor/PLANS.md`** for how the plan is written and advanced; implementation must match **milestones and acceptance** in the plan unless the user changes it.
+
+## B. Delegate to Superpowers (procedure)
+
+Use the **Skill** tool / plugin workflow when applicable — do not skip structured process on “small task” grounds when the skill clearly fits:
+
+| Situation | Prefer |
+|-----------|--------|
+| New behavior / regression tests | `test-driven-development` |
+| Large or parallelizable implementation | `subagent-driven-development`, `dispatching-parallel-agents` |
+| Failures, flakiness, unknown root cause | `systematic-debugging` |
+| Before claiming complete | `verification-before-completion` |
+| Milestone, merge readiness, **security-sensitive** change | `requesting-code-review`, **code-reviewer** (cover secrets, authz, validation, injection, dependencies) |
+
+**Merge rule:** Plugin procedure defines *steps*; **ExecPlan + AGENTS.mdc + SOUL + STYLE** define *what* gets built and *how patches read*. If they conflict, **plan and user win**; update the living plan or ask.
+
+Style is enforced by **style-and-heartbeat-inline** and `.cursor/STYLE.mdc`.

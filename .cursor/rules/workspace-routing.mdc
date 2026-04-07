@@ -1,0 +1,47 @@
+---
+description: Routes all agent work to .cursor standards — AGENTS, SOUL, STYLE, HEARTBEAT, PLANS; defines when to Read each file.
+alwaysApply: true
+---
+
+# Workspace standards routing (Whatsapp bot)
+
+These repository paths are **authoritative**. If anything conflicts with generic habits, **these files win** (except the user’s explicit message, then `.cursor/AGENTS.md`).
+
+## Always respect (load into context when missing)
+
+| Need | File | When |
+|------|------|------|
+| Process, Superpowers, skill table, priority order | `.cursor/AGENTS.md` | Start of session or any non-trivial task; whenever unsure what procedure to use |
+| Surgical coding, identity, scope, verification | `.cursor/AGENTS.mdc` and `.cursor/SOUL.mdc` | Before writing or editing code; they overlap — apply the **stricter** constraint |
+| Tone, formatting, rhythm, anti-patterns | `.cursor/STYLE.mdc` | Every reply and every patch (also **style-and-heartbeat-inline.mdc**, always on) |
+| Pre-flight before “done” | `.cursor/HEARTBEAT.mdc` | Before claiming complete, merging, or handing off (same inline rule) |
+
+Use the **Read** tool on the path above when you need the canonical file text or it is not already in context. **Do not** skip heartbeat questions before claiming work complete.
+
+## Planning and ExecPlans
+
+When the user asks for a **plan**, **roadmap**, **ExecPlan**, **spec**, **milestones**, **design doc**, **multi-step breakdown**, or **implementation plan**:
+
+1. Read the **entire** `.cursor/PLANS.md` (mandatory).
+2. Produce and maintain work per PLANS.md (living sections, self-contained spec, validation, etc.).
+3. Prefer Superpowers skills named in `.cursor/AGENTS.md` (`writing-plans`, `executing-plans`, `brainstorming`) **in addition** to PLANS.md — PLANS.md defines **shape and quality** of the document; Superpowers defines **procedure**.
+
+The rule **execplan-and-plans** (description-based) reinforces this when the chat is plan-focused.
+
+## Code generation (Superpowers installed — forward procedure, keep the plan)
+
+When **implementing** (writing or editing code, tests, or config — not trivial one-line tweaks):
+
+1. **Plan and repo standards win on product and code shape:** Follow the **active ExecPlan** (if any), **`.cursor/AGENTS.mdc`**, **`.cursor/SOUL.mdc`**, **`.cursor/STYLE.mdc`**. Scope, architecture, and “how the code should read” come from here and the user — not from improvising around the plugin.
+2. **Superpowers wins on execution mechanics:** Prefer **Superpowers skills and subagents** for **test creation** (`test-driven-development`), **debugging** (`systematic-debugging`), **verification before done** (`verification-before-completion`), **parallel / heavy implementation** (`subagent-driven-development`, `dispatching-parallel-agents`), and **review including security** (`requesting-code-review`, **code-reviewer**). Load the applicable skill **before** large implementation or review work when the Skill tool is available.
+3. **Conflict:** If the plugin’s suggested steps conflict with the written plan, follow the **ExecPlan and user**; update the living plan (per **`.cursor/PLANS.md`**) or ask — do not widen scope silently.
+
+See **`.cursor/AGENTS.md` → “Code generation: Superpowers is installed”** for the full delegation table.
+
+## Instruction priority
+
+1. User’s explicit messages (this turn and stated constraints)
+2. `.cursor/AGENTS.md`
+3. This routing rule and other `.cursor/rules/*.mdc`
+4. The files listed in the table above (read as needed)
+5. On conflict: favor **smaller scope**, **evidence before claims**, **ask rather than guess**

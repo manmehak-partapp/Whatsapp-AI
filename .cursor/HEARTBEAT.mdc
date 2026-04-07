@@ -1,0 +1,9 @@
+# Heartbeat Checks
+
+*(Reference document: run before claiming work complete; see `.cursor/rules/workspace-routing.mdc`.)*
+
+Before considering work complete, ask:
+
+- Unverified changes pending?
+- Assumptions that need confirmation?
+- Tests passing?

@@ -1,0 +1,17 @@
+---
+description: >-
+  Apply when the user wants an execution plan, ExecPlan, roadmap, milestones, written spec,
+  design document, multi-step implementation plan, or when authoring or executing a living plan.
+alwaysApply: false
+---
+
+# ExecPlans — follow `.cursor/PLANS.md`
+
+**Before** drafting or revising any execution plan or roadmap for this repo:
+
+1. **Read the full file** `.cursor/PLANS.md` with the Read tool (do not rely on memory from earlier turns).
+2. Follow it **to the letter**: self-contained spec, living sections (Progress, Surprises & Discoveries, Decision Log, Outcomes & Retrospective), prose-first narrative, validation, novice-safe steps, observable acceptance criteria.
+3. When **implementing** from a plan: do not ask for “next steps” unless blocked; advance milestones; keep the plan document updated at each stopping point.
+4. During implementation, use Superpowers **`executing-plans`** (and related skills) for **procedure** — testing (`test-driven-development`), debugging (`systematic-debugging`), verification (`verification-before-completion`), review including **security** (`requesting-code-review`, **code-reviewer**) — while **outputs** still match the ExecPlan and **`.cursor/AGENTS.mdc` / SOUL / STYLE** (see **`.cursor/AGENTS.md` → “Code generation: Superpowers is installed”**).
+
+If `.cursor/AGENTS.md` mentions Superpowers skills (`writing-plans`, `executing-plans`), use them **together** with PLANS.md — PLANS.md is the contract for **what the document must contain**.
